@@ -1,12 +1,12 @@
 <?php
 /**
- * After the instance is known this script builds the final share URL and
- * redirects the user to their Mastodon instance.
+ * After the instance is known (either from cookie or GET parameter) this script builds 
+ * the final share URL and redirects the user to their Mastodon instance.
  */
 $url = URL;
 
-if(only_instance($_COOKIE['instance']) == $_COOKIE['instance']) {
-  $url   = 'https://'.$_COOKIE['instance'];
+if($_SESSION['instance']) {
+  $url   = 'https://'.$_SESSION['instance'];
   $share = '';
 
   if(!empty($_SESSION['text']) && !empty($_SESSION['url'])) {

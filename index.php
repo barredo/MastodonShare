@@ -77,15 +77,18 @@ if(empty($_GET['url']) && empty($_GET['text'])) {
 	if(empty($instance)) {
 		$_GET['s'] = 'instance';
 	} else {
+		session_start();
+		$_SESSION['instance'] = $instance;
 		$_GET['s'] = 'create';
 	}
 
 } else {
 
 	session_start();
-	$_SESSION['text'] 	= htmlspecialchars(($_GET['text']));
-	$_SESSION['url'] 	= htmlspecialchars(($_GET['url']));
-	$_SESSION['note'] 	= htmlspecialchars(($_GET['note']));
+	$_SESSION['text']     = htmlspecialchars(($_GET['text']));
+	$_SESSION['url']      = htmlspecialchars(($_GET['url']));
+	$_SESSION['instance'] = $instance;
+	$_SESSION['note']     = htmlspecialchars(($_GET['note']));
 
 	if(empty($instance)) {
 		$_GET['s'] = 'shareform';
