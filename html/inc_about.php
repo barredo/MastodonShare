@@ -43,6 +43,6 @@ echo '</div>';
 
 echo '<div class="card-header border-top border-translucent fw-bold">More information</div>';
 echo '<div class="card-body">';
-echo '<p class="card-text">MastodonShare is 100% private, 100% free, and 100% secure. It does not store or track anything about the visitors, usernames, instances, links or content. It does not require Mastodon API access. </p>';
+echo '<p class="card-text">MastodonShare is 100% private, 100% free, and 100% secure. It does not store or track anything about the visitors, usernames, instances, links or content. It does not require Mastodon API access. The source code is available on <a href="https://github.com/barredo/MastodonShare">GitHub</a>.</p>';
 echo '<p class="card-text">If you have any questions, please ask me <a href="mailto:alex@barredo.es">alex@barredo.es</a> or <a target="_new" href="https://mastodon.social/@barredo">@barredo@mastodon.social</a>.</p>';
 echo '</div></div>';
