@@ -1,22 +1,21 @@
 # MastodonShare
 
-A simple PHP web application that provides a "share to Mastodon" endpoint. Users can enter their Mastodon instance and are redirected to that instance's sharing page with pre-filled text and URL.
+A simple web application that provides a "share to Mastodon" endpoint. Users can enter their Mastodon instance and are redirected to that instance's sharing page with pre-filled text and URL.
 
-This project powers [https://mastodonshare.com](https://mastodonshare.com)
+This project powers https://mastodonshare.🦊💻.ws
 
 ## 🚀 Features
 
 - **Instance Selection**: Users can select their preferred Mastodon instance
-- **Cookie Memory**: Remembers the chosen instance to avoid repeated selection
-- **Pre-filled Sharing**: Accepts `text`, `url`, and optional `note` parameters
+- **Memory**: Remembers the chosen instance to avoid repeated selection
+- **Easy share link creation**: Create a text directly from the web UI and share the link online!
 - **Direct Redirect**: Redirects users straight to their instance's share page
-- **Clean UI**: Bootstrap-based styling with responsive design
-- **Session Management**: Handles user sessions for seamless experience
+- **Clean UI**: Material-based styling with responsive design
+- **Local only**: No data stored on any server, is cached by your browser at 1st start and only needs JavaScript to work! This means no hosting costs!
+- **Backwards compatible with mastodonshare.com** : Just change the domain name to share with one or the other!
 
 ## 📋 Requirements
 
-- PHP 7.0 or higher
-- Web server (Apache, Nginx, etc.)
 - Modern web browser with JavaScript enabled
 
 ## 🛠️ Installation
@@ -27,35 +26,12 @@ This project powers [https://mastodonshare.com](https://mastodonshare.com)
    cd mastodonshare
    ```
 
-2. **Configure the application**:
-   - Copy `m/config.php` and modify it for your environment
-   - Update the following settings:
-     - `DOMAIN`: Your domain name
-     - `URL`: Your application's base URL
-     - Database settings (if applicable)
-
-3. **Set up your web server**:
-   - Point your web server's document root to the project directory
-   - Ensure PHP is properly configured
-   - Make sure the `m/` directory is accessible
+2. **Set up your web server**:
+   - Serve the index.html file
 
 4. **Test the installation**:
    - Visit your domain in a web browser
    - You should see the MastodonShare interface
-
-## 🔧 Configuration
-
-The main configuration file is located at `m/config.php`. Key configuration options:
-
-```php
-// Domain configuration
-define('DOMAIN', 'yourdomain.com');
-define('URL', 'https://yourdomain.com');
-
-// Cookie settings
-define('COOKIE_SECURE', true);
-define('COOKIE_HTTPONLY', true);
-```
 
 ## 📖 Usage
 
@@ -63,12 +39,12 @@ define('COOKIE_HTTPONLY', true);
 
 1. **Direct Sharing**: Visit the site with parameters:
    ```
-   https://yoursite.com/?text=Hello%20Mastodon&url=https://example.com
+   https://yoursite.com/?text=Hello%20Mastodon
    ```
 
 2. **Manual Entry**: Use the web form to enter your content and select your Mastodon instance
 
-3. **Instance Selection**: Choose your preferred Mastodon instance (saved in cookies)
+3. **Instance Selection**: Choose your preferred Mastodon instance (saved in local storage)
 
 ### For Developers
 
@@ -83,36 +59,13 @@ define('COOKIE_HTTPONLY', true);
 
 ```javascript
 // Share content to Mastodon
-const shareUrl = `https://yoursite.com/?text=${encodeURIComponent('Check this out!')}&url=${encodeURIComponent('https://example.com')}`;
+const shareUrl = `https://mastodonshare.com/?text=${encodeURIComponent('Check this out!')}&url=${encodeURIComponent('https://example.com')}`;
 window.open(shareUrl, '_blank');
 ```
 
-## 🏗️ Project Structure
+# 🔒 Security consniderations
 
-```
-mastodonshare/
-├── index.php          # Main entry point and router
-├── README.md          # This file
-├── html/              # HTML templates and views
-│   ├── about.php      # About page
-│   ├── create.php     # Share creation form
-│   ├── instance.php   # Instance selection
-│   ├── redirect.php   # Redirect logic
-│   ├── share.php      # Share page
-│   ├── shareform.php  # Share form
-│   └── inc_*.php      # Include files (header, footer, etc.)
-├── m/                 # Core application logic
-│   ├── config.php     # Configuration settings
-│   └── general.php    # Utility functions
-└── s/                 # Static assets (CSS, JS, images)
-```
-
-## 🔒 Security Considerations
-
-- Input validation and sanitization
-- Secure cookie handling
-- XSS protection through `htmlspecialchars()`
-- CSRF protection (implement as needed)
+Everything happens client-side
 
 ## 🤝 Contributing
 
@@ -128,18 +81,17 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 🙏 Acknowledgments
 
-- Built with PHP and Bootstrap
 - Inspired by the need for easy Mastodon sharing
-- Thanks to the Mastodon community for feedback and suggestions
+- Thanks to the Mastodon community for feedback and suggestions and Alex Barredo for the original idea
 
 ## 📞 Support
 
 If you encounter any issues or have questions:
 
-1. Check the [Issues](https://github.com/yourusername/mastodonshare/issues) page
+1. Check the [Issues](https://github.com/helloyanis/mastodonshare/issues) page
 2. Create a new issue with detailed information
 3. Contact the maintainers
 
 ---
 
-**Note**: This application is designed to be simple and lightweight. No database is required, and it can be deployed on any standard PHP hosting environment.
+**Note**: This application is designed to be simple and lightweight. No database is required, and it can be tested on any browser.
